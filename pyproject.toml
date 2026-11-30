@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slm-reliability-lab"
+version = "0.1.0"
+description = "Benchmark quantized small language models with llama.cpp and test conversational reliability: long-context recall, state drift, prompt leakage, retrieval cross-talk, and session isolation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Yukta Dandekar" }]
+dependencies = ["psutil>=5.9"]
+
+[project.optional-dependencies]
+llamacpp = ["llama-cpp-python>=0.2.90"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+slmlab = "slmlab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["slmlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
